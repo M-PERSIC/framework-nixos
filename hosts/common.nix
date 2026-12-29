@@ -8,7 +8,10 @@
 }:
 {
   system.stateVersion = "26.11";
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  nixpkgs = {
+    hostPlatform = lib.mkDefault "x86_64-linux";
+    config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "microsoft-edge" ];
+  };
 
   nix = {
     settings = {
@@ -45,6 +48,7 @@
 
     users.${username} = {
       isNormalUser = true;
+      linger = true;
       description = user_desc;
       extraGroups = [
         "wheel"

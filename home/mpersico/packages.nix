@@ -79,5 +79,17 @@
     zellij
     zip
     zoxide
+    baobab
+    epiphany
+    gnome-calculator
+    gnome-clocks
+    gnome-contacts
+    gnome-font-viewer
+    gnome-logs
+    gnome-maps
+    loupe
+    metadata-cleaner
+    microsoft-edge
+    papers
   ];
 }

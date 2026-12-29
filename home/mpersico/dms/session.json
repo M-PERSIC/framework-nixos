@@ -1,0 +1,58 @@
+{
+  "wallpaperPath": "/home/mpersico/Pictures/shovel_knight-zearo298_wallhaven.png",
+  "desktopWidgetInstancePositions": {
+    "dw_1798576976040_4vvltxcbt": {
+      "eDP-1": {
+        "x": 24,
+        "y": 24,
+        "anchorX": "end",
+        "anchorY": "end",
+        "width": 400,
+        "height": 200
+      }
+    }
+  },
+  "lockScreenAutoPositions": {
+    "eDP-1": {
+      "width": 1920,
+      "height": 1280,
+      "positions": {}
+    }
+  },
+  "nightModeEnabled": true,
+  "nightModeAutoEnabled": true,
+  "dockPins": {
+    "dock": []
+  },
+  "recentWallpapers": [
+    "/home/mpersico/Pictures/shovel_knight-zearo298_wallhaven.png",
+    "/home/mpersico/Pictures/gengar_line-Raku_wallhaven.png",
+    "/home/mpersico/Pictures/6inaq01m1k4i1.png",
+    "/home/mpersico/Pictures/coulis-de-fruits-rouges-3840x2160-v0-7h2snfyjrc7i1.webp",
+    "/home/mpersico/Pictures/3nw4b6scry4i1.png",
+    "/home/mpersico/Pictures/4q5kriijzhai1.png",
+    "/home/mpersico/Pictures/a_moment_between_worlds-BeginningAdvance336_reddit.jpeg",
+    "/home/mpersico/Pictures/beasts-HampusOlsson_reddit.jpg",
+    "/home/mpersico/Pictures/rsmkf73uuhe91.png",
+    "/home/mpersico/Pictures/fish_anatomy-kejsirajbek_wallhaven.jpg"
+  ],
+  "showThirdPartyPlugins": true,
+  "lastPlayerIdentity": "Mozilla firefox",
+  "launcherQueryHistory": [
+    "AMB",
+    "obsid",
+    "pusheen",
+    "sett",
+    "gho",
+    "files",
+    "rust",
+    "rustconn",
+    "zell",
+    "fire",
+    "f",
+    "g",
+    "no"
+  ],
+  "configVersion": 8
+}
+

@@ -32,6 +32,7 @@
       };
 
       shellAliases = {
+        ls = "eza";
         ll = "eza -l --git";
         la = "eza -la --git";
         lt = "eza --tree";

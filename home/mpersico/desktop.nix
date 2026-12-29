@@ -1,6 +1,5 @@
 {
   pkgs,
-  username,
   ...
 }:
 {
@@ -47,11 +46,13 @@
         "inode/directory" = "dev.duxlabs.files.desktop";
         # GNOME Papers is the only PDF viewer installed
         "application/pdf" = "org.gnome.Papers.desktop";
+        "audio/mpeg" = "io.bassi.Amberol.desktop";
+        "audio/flac" = "io.bassi.Amberol.desktop";
+        "audio/ogg" = "io.bassi.Amberol.desktop";
+        "audio/wav" = "io.bassi.Amberol.desktop";
       };
     };
   };
-
-  services.amberol.enable = true;
 
   programs.dank-material-shell = {
     enable = true;
@@ -59,8 +60,14 @@
     enableDynamicTheming = true;
     # https://duxlabs.dev/plugins (programs.dank-material-shell.plugins.<id>)
     plugins = {
-      # dankBatteryAlerts.enable = true;
+      activateLinux.enable = true;
+      quickCapture.enable = true;
+      dankGifSearch.enable = true;
+      dankKDEConnect.enable = true;
+      dankStickerSearch.enable = true;
     };
-    session.wallpaperPath = "/home/${username}/Pictures/fish_anatomy-kejsirajbek_wallhaven.jpg";
+    managePluginSettings = true;
+    settings = builtins.fromJSON (builtins.readFile ./dms/settings.json);
+    session = builtins.fromJSON (builtins.readFile ./dms/session.json);
   };
 }
