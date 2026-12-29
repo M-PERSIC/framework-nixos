@@ -121,8 +121,8 @@
       devShells.${system}.default = pkgs.mkShellNoCC {
         packages = with pkgs; [
           gh
-	  prek
-	  uv
+          prek
+          uv
         ];
       };
     };

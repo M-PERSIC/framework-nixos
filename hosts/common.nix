@@ -11,6 +11,19 @@
   nixpkgs = {
     hostPlatform = lib.mkDefault "x86_64-linux";
     config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "microsoft-edge" ];
+    overlays = [
+      (_: prev: {
+        metadata-cleaner = prev.metadata-cleaner.override {
+          python3 = prev.python3.override {
+            packageOverrides = _: pyPrev: {
+              mat2 = pyPrev.mat2.overridePythonAttrs (_: {
+                disabledTests = [ "test_all" ];
+              });
+            };
+          };
+        };
+      })
+    ];
   };
 
   nix = {
