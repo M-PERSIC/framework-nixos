@@ -61,6 +61,7 @@
 
     users.${username} = {
       isNormalUser = true;
+      uid = 1000;
       linger = true;
       description = user_desc;
       extraGroups = [

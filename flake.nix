@@ -64,7 +64,6 @@
           extraSpecialArgs = { inherit inputs username; };
           users.${username} = {
             imports = [
-              inputs.quadlet-nix.homeManagerModules.quadlet
               (import ./home/${username})
             ];
           };
@@ -83,6 +82,7 @@
             inputs.nix-flatpak.nixosModules.nix-flatpak
             inputs.dms.nixosModules.dank-material-shell
             inputs.home-manager.nixosModules.home-manager
+            inputs.quadlet-nix.nixosModules.quadlet
             ./hosts/framework/disk-config.nix
             ./hosts/framework/hardware-configuration.nix
             ./hosts/framework/default.nix

@@ -11,6 +11,7 @@
     ./desktop.nix
     ./services.nix
     ./flatpak.nix
+    ./quadlet.nix
     ./secrets.nix
   ];
 
