@@ -1,0 +1,28 @@
+[connection]
+id          = ENC[AES256_GCM,data:Thz8ToxFYg==,iv:54tIX8nCdZ/KExNcpb3KbXKRGD/bJoavlvlMX3Pe62E=,tag:Nu6lbZL2mBbIl0S92z3YCw==,type:str]
+type        = ENC[AES256_GCM,data:kMdUcA==,iv:p0yyE87sDSvymLY8V+QNskIDGB2tBQGEenSNbIzUl84=,tag:+N9Ga94HQBNgLgdmA+Df9g==,type:str]
+autoconnect = ENC[AES256_GCM,data:WqiGZQ==,iv:ZH84/Ide729MiwxhxQwGkuP8WmGwhFCRqWsYUQKxYHI=,tag:7djYq3pZ9Qdgqtnw29QCVQ==,type:str]
+
+[wifi]
+mode = ENC[AES256_GCM,data:zNqAFKXgoVcvFdyjURc=,iv:IX4T0JyChdWG1TcMdkEyIjmQkhAA6h294o0Er1ovzOc=,tag:01gZVBaSseS6r607Nqr4rw==,type:str]
+ssid = ENC[AES256_GCM,data:Scq7fs1g0w==,iv:PYPAy+w/qi+zBWgtPKDEmPEKIfYSrouA29jnWmBrJIQ=,tag:4HPLcwY0Gr8aN93xwOZh7Q==,type:str]
+
+[wifi-security]
+auth-alg = ENC[AES256_GCM,data:kPXQkA==,iv:Po6j0dDmdqUJurVW8Ur0C4MVnTBIKV2SH9f/KeF5GXg=,tag:eMH+9P/JDXK5troUz4B1hA==,type:str]
+key-mgmt = ENC[AES256_GCM,data:NCZ5XIRfiA==,iv:xKEtf/lKPoB5tN9BJx+a2ETwueyTikRP0z06OdL4K/0=,tag:JC6N86XtUd0uYbn+K9JUMQ==,type:str]
+psk      = ENC[AES256_GCM,data:Rt0L6Wlo//p30vRu,iv:2UJhG5WWTqyOF11lWvCKlh+z5x4vrFuFiqjRzyWR1wo=,tag:QZNsC+VzWNMke1Kl32lSng==,type:str]
+
+[ipv4]
+method = ENC[AES256_GCM,data:JtwAUA==,iv:OpV7Sqf7xH7whYY8MTdXjw+lIRQef5Rm6X9jqrr2CG4=,tag:IwufXa7a3CUgiSQkgB7gpA==,type:str]
+
+[ipv6]
+addr-gen-mode = ENC[AES256_GCM,data:g+8zq/DiAQ==,iv:uD+a1tbDWK11FNUAv5kJtbhG9zFRivTRtRSMOOj2GvU=,tag:lVmGKczRSmgsPcF1VM64yg==,type:str]
+method        = ENC[AES256_GCM,data:yrF8eA==,iv:it8QaYQoWk1VmpjvoK6JZfUpwrw/s3HQsKhEicR660Q=,tag:G6m09fAzg8Ii9HVAw5taQQ==,type:str]
+
+[sops]
+age__list_0__map_enc       = -----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBjV1BjV3VTL2VhYmxCVjg5\nc3d4VzFZZzhkci80aGgwdWhEd2ZXdWZTbG1BClQ1THZaUDBHRml3amwvNVBSODdY\nRENKM1lmUWtWMXVxeVNsUndMV1ZOWTgKLS0tIDZtdk5IczFJc3VnU1RhL0MvVHl2\nYUdDVE1xWWdDaXpvdkxYZ3J5clhyYjgKWkRRT+v747FOlslbdvvPv5FBkgSlk9bM\nSr/NDd1BpTV8SwERMk2SkW3KsVCtyaENyPPffXfF2kcz+18wSPZpCw==\n-----END AGE ENCRYPTED FILE-----\n
+age__list_0__map_recipient = age17q2jfkhg90yemjrkskma3twqcp2tfws4330c5ej9exuvsegzpyxset9pyn
+lastmodified               = 2026-12-28T23:56:39Z
+mac                        = ENC[AES256_GCM,data:zE6ZGjZWmk4cJAKMdCPnGZRgwI62cYHbfiRX9DS9cXuUWflGRWdOretC1U3mymgaDEsQrlIKemKFWMzeLeHJKU1AQWb1Fy53V/Ph7lWXqF6k4sQLie5guuaIOB9cEvodvysRKm1W12YQs7WPq+cRN+DgAFURQN8OlmnxCZmbAL4=,iv:2WWwCPjycBd/LVOch1yV1/98EfVD2Y0ZFcz8vGoSaLU=,tag:5D0Pz0pnx0+FQwhMpPTdOw==,type:str]
+unencrypted_suffix         = _unencrypted
+version                    = 3.13.3

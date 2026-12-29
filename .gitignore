@@ -1,0 +1,7 @@
+# nix build / nixos-rebuild results
+result
+result-*
+
+# sops working files
+secrets/*.tmp
+secrets/*.decrypted

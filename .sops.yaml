@@ -1,0 +1,5 @@
+creation_rules:
+  - path_regex: \.ya?ml$
+    age: age17q2jfkhg90yemjrkskma3twqcp2tfws4330c5ej9exuvsegzpyxset9pyn
+  - path_regex: hosts/framework/wifi/.*\.nmconnection$
+    age: age17q2jfkhg90yemjrkskma3twqcp2tfws4330c5ej9exuvsegzpyxset9pyn

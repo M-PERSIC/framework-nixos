@@ -1,0 +1,145 @@
+version: '3'
+
+set: [pipefail, errexit]
+
+env:
+  NIX_CONFIG: "extra-experimental-features = nix-command flakes"
+
+vars:
+  HOST: framework-nixos
+  VM: framework-vm
+  USER_NAME: mpersico
+  NIXGL:
+    sh: test -e /etc/NIXOS || echo 'nix run github:nix-community/nixGL#nixGLIntel --'
+
+tasks:
+  default:
+    desc: List available tasks
+    silent: true
+    cmds:
+      - '{{.TASK_EXE}} --list'
+
+  fmt:
+    desc: Format all Nix files with the flake formatter (nixfmt)
+    cmds:
+      - nix fmt -- $(find . -name '*.nix' -not -path './result*' | sort)
+
+  fmt-check:
+    desc: Check Nix formatting without changing files
+    cmds:
+      - nix fmt -- --check $(find . -name '*.nix' -not -path './result*' | sort)
+
+  niri-check:
+    desc: Validate the generated niri config with niri
+    cmds:
+      - nix eval --raw '.#nixosConfigurations.{{.HOST}}.config.home-manager.users.{{.USER_NAME}}.xdg.configFile."niri/config.kdl".text' > /tmp/niri-config.kdl
+      - nix run --inputs-from . nixpkgs#niri -- validate -c /tmp/niri-config.kdl
+
+  eval:
+    desc: Evaluate the host, VM and installer configurations
+    cmds:
+      - nix eval --raw '.#nixosConfigurations.{{.HOST}}.config.system.build.toplevel.drvPath'
+      - nix eval --raw '.#nixosConfigurations.{{.VM}}.config.system.build.vm.drvPath'
+      - nix eval --raw '.#nixosConfigurations.installer.config.system.build.isoImage.drvPath'
+
+  lint:
+    desc: Format check, deadnix, statix, niri config validation and evaluation
+    cmds:
+      - task: fmt-check
+      - nix run  --inputs-from . nixpkgs#deadnix -- --fail .
+      - nix run --inputs-from . nixpkgs#statix -- check .
+      - task: niri-check
+      - task: eval
+
+  switch:
+    desc: Build and activate the configuration
+    interactive: true
+    cmds:
+      - sudo nixos-rebuild switch --flake '.#{{.HOST}}'
+
+  boot:
+    desc: Build and install as the default boot entry (no activation)
+    interactive: true
+    cmds:
+      - sudo nixos-rebuild boot --flake '.#{{.HOST}}'
+
+  test:
+    desc: Build and activate without making it the boot default
+    interactive: true
+    cmds:
+      - sudo nixos-rebuild test --flake '.#{{.HOST}}'
+
+  vm:
+    desc: Build and start the QEMU test VM (niri + DMS, password "nixos", autologin)
+    interactive: true
+    cmds:
+      - '{{.NIXGL}} nix run ".#vm"'
+
+  vm-build:
+    desc: Build the QEMU test VM without starting it
+    cmds:
+      - nix build '.#vm' -o result-vm
+      - 'echo "start it with: {{.NIXGL}} ./result-vm/bin/run-{{.VM}}-vm"'
+
+  iso:
+    desc: Build the installer ISO (repo baked in at /etc/framework-nixos)
+    cmds:
+      - nix build '.#installer-iso' -o result-iso
+      - ls -lh result-iso/iso/
+
+  install:
+    desc: Partition the disk with disko and install (run from the installer ISO)
+    interactive: true
+    cmds:
+      - sudo nix run --inputs-from . disko#disko -- --mode disko --flake '{{.ROOT_DIR}}#{{.HOST}}'
+      - sudo nixos-install --flake '{{.ROOT_DIR}}#{{.HOST}}' --root /mnt
+
+  secrets-edit:
+    desc: Edit secrets/secrets.yaml with sops (encrypts if still plaintext)
+    dir: '{{.ROOT_DIR}}'
+    interactive: true
+    cmds:
+      - |
+        if grep -q '^sops:' secrets/secrets.yaml; then
+          nix run --inputs-from . nixpkgs#sops -- secrets/secrets.yaml
+        else
+          ${EDITOR:-vi} secrets/secrets.yaml
+          nix run --inputs-from . nixpkgs#sops -- --encrypt --in-place secrets/secrets.yaml
+        fi
+
+  secrets-encrypt:
+    desc: Encrypt the plaintext placeholder secrets/secrets.yaml in place
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - |
+        if grep -q '^sops:' secrets/secrets.yaml; then
+          echo "secrets/secrets.yaml is already encrypted"
+        else
+          nix run --inputs-from . nixpkgs#sops -- --encrypt --in-place secrets/secrets.yaml
+        fi
+
+  wifi-edit:
+    desc: Edit Wi-Fi profiles in hosts/framework/wifi with sops (encrypts if plaintext)
+    dir: '{{.ROOT_DIR}}'
+    interactive: true
+    cmds:
+      - |
+        for f in hosts/framework/wifi/*.nmconnection; do
+          if grep -q '^\[sops\]' "$f"; then
+            nix run --inputs-from . nixpkgs#sops -- --input-type ini --output-type ini "$f"
+          else
+            ${EDITOR:-vi} "$f"
+            nix run --inputs-from . nixpkgs#sops -- --encrypt --input-type ini --output-type ini --in-place "$f"
+          fi
+        done
+
+  wifi-encrypt:
+    desc: Encrypt plaintext hosts/framework/wifi/*.nmconnection files with sops
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - |
+        for f in hosts/framework/wifi/*.nmconnection; do
+          if ! grep -q '^\[sops\]' "$f"; then
+            nix run --inputs-from . nixpkgs#sops -- --encrypt --input-type ini --output-type ini --in-place "$f"
+          fi
+        done
