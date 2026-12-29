@@ -12,7 +12,7 @@ NixOS flake for a Framework Laptop 13 (AMD Ryzen AI 300 series):
 - Colorscheme: Dynamic ([matugen](https://github.com/InioX/matugen)) and [Catppuccin](https://catppuccin.com/) everywhere else
 - Secure boot enabled ([Limine](https://github.com/limine-bootloader/limine))
 - [Tailscale](https://tailscale.com/) integration (NOTE: may switch to [Netbird](https://netbird.io/))
-- [Nix](./home/mpersico/packages.nix) packages with some [flatpaks](./hosts/framework/flatpak.nixzs)
+- [Nix](./home/mpersico/packages.nix) packages with some [flatpaks](./hosts/framework/flatpak.nix)
 - [sops-nix](https://github.com/mic92/sops-nix) security provisioning
 - (Soon) LUKS encryption
 
