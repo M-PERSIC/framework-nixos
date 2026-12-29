@@ -12,32 +12,34 @@ NixOS flake for a Framework Laptop 13 (AMD Ryzen AI 300 series):
 - Colorscheme: Dynamic ([matugen](https://github.com/InioX/matugen)) and [Catppuccin](https://catppuccin.com/) everywhere else
 - Secure boot enabled ([Limine](https://github.com/limine-bootloader/limine))
 - [Tailscale](https://tailscale.com/) integration (NOTE: may switch to [Netbird](https://netbird.io/))
-- Mostly [nix](./home/mpersico/packages.nix) packages with some [flatpaks](./hosts/framework/flatpak.nixzs)
-- ([sops-nix](https://github.com/mic92/sops-nix)) security provisioning
+- [Nix](./home/mpersico/packages.nix) packages with some [flatpaks](./hosts/framework/flatpak.nixzs)
+- [sops-nix](https://github.com/mic92/sops-nix) security provisioning
 - (Soon) LUKS encryption
 
 ## Install
 
-Uses [Taskfile](https://taskfile.dev/) (`task <name>`); raw commands in [Taskfile.yaml](./Taskfile.yaml).
+It is recommended to install [Taskfile](https://taskfile.dev/), else you will need to run the commands manually.
 
 ### Before provisioning
 
 1. Setup SOPS
-   a. `age-keygen -o ~/.config/sops/age/keys.txt`
-   b. add pubkey to `.sops.yaml`
-   c. copy key to `/mnt/home/mpersico/.config/sops/age/keys.txt` (mode 600)
-2. `task secrets-edit`: set `mpersico_password_hash` = `mkpasswd -m yescrypt` (encrypts in place)
-3. `task wifi-edit`: set `ssid`/`psk` (encrypts in place)
+   1. Run `age-keygen -o ~/.config/sops/age/keys.txt`
+   2. Add pubkey to `.sops.yaml`
+   3. Copy key to `/mnt/home/mpersico/.config/sops/age/keys.txt` (mode 600)
+2. Run `task secrets-edit`(set `mpersico_password_hash` = `mkpasswd -m yescrypt`)
+3. Run `task wifi-edit` (set `id`/`ssid`/`psk`)
 4. [Disable Secure Boot](https://community.frame.work/t/guide-disabling-secure-boot-on-framework-desktop-for-cachyos/74399)
 5. Run `task iso`
 6. Run `task install`
 
 ### After first boot
 
-1. `nixos-generate-config --show-hardware-config --no-filesystems > hosts/framework/hardware-configuration.nix` via `task switch`
-2. Secure Boot: `sudo sbctl create-keys`, `sbctl enroll-keys --microsoft --firmware-builtin`, reboot, and re-enable in firmware
+1. Run `task switch` (generate hardware configuration)
+2. Re-enable Secure Boot:
+    1. Run `sudo sbctl create-keys`
+    2. Run `sbctl enroll-keys --microsoft --firmware-builtin`
+    3. Reboot + re-enable
 3. `sudo tailscale up`
-4. DMS: add `~/Pictures` as wallpaper folder, pick Dynamic theme (matugen)
 
 ## Update
 
@@ -55,8 +57,6 @@ task boot           # install as boot default without activating
 task test           # activate without making it the boot default
 task eval           # evaluate host, VM and installer configs
 task vm-build       # build the VM without starting it
-task secrets-edit   # Edit secrets.yaml
-task wifi-edit      # edit Wi-Fi profiles
 task niri-check     # validate niri config
 ```
 
