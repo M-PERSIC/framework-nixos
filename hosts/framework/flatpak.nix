@@ -11,7 +11,7 @@
       "fr.romainvigier.MetadataCleaner"
       "io.github.alainm23.planify"
       "io.github.herve4m.Length"
-      "io.github.totoshko88.RustCon"
+      "io.github.totoshko88.RustConn"
       "md.obsidian.Obsidian"
       "org.gnome.Calculator"
       "org.gnome.Contacts"
