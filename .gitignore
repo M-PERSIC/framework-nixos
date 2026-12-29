@@ -5,3 +5,6 @@ result-*
 # sops working files
 secrets/*.tmp
 secrets/*.decrypted
+
+# vm images
+*.qcow2
