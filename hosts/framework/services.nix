@@ -22,6 +22,7 @@
   };
 
   services = {
+    fprintd.enable = true;
     fwupd.enable = true;
     pulseaudio.enable = false;
     pipewire = {
