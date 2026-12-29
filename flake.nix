@@ -25,6 +25,8 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/02656785ab214fa1c9655f1beaaf0269eeeec2ca";
 
+    quadlet-nix.url = "github:SEIAROTg/quadlet-nix/b1ab23cc9daa0e293318516fc7b85a226e2dc1e7";
+
     dms = {
       url = "github:duxlabs-dev/dux-shell/52f8e6d44ec9b71078787df55e31fa548709e003";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -60,7 +62,12 @@
           useUserPackages = true;
           backupFileExtension = "hm-backup";
           extraSpecialArgs = { inherit inputs username; };
-          users.${username} = import ./home/${username};
+          users.${username} = {
+            imports = [
+              inputs.quadlet-nix.homeManagerModules.quadlet
+              (import ./home/${username})
+            ];
+          };
         };
       };
     in
@@ -110,5 +117,12 @@
       };
 
       formatter.${system} = pkgs.nixfmt;
+
+      devShells.${system}.default = pkgs.mkShellNoCC {
+        packages = with pkgs; [
+          prek
+          gh
+        ];
+      };
     };
 }

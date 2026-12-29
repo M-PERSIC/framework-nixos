@@ -13,6 +13,7 @@
     ./programs.nix
     ./desktop.nix
     ./niri.nix
+    ./quadlet.nix
   ];
 
   home = {
