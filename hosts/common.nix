@@ -13,6 +13,21 @@
     config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "microsoft-edge" ];
     overlays = [
       (_: prev: {
+        betterleaks = prev.betterleaks.overrideAttrs (_: {
+          version = "2.0.3";
+          src = prev.fetchFromGitHub {
+            owner = "betterleaks";
+            repo = "betterleaks";
+            tag = "v2.0.3";
+            hash = "sha256-1Y9xWnatnJkayvBwbI9VZcqu8JSJ7GUFty5rz314jYo=";
+          };
+          vendorHash = "sha256-lpno7O9u27gSlCNjkEmPTXsqDKI8Q0/XdFmI0JAk/Ss=";
+          ldflags = [
+            "-s"
+            "-X=github.com/betterleaks/betterleaks/v2/version.Version=2.0.3"
+          ];
+          postInstall = "";
+        });
         metadata-cleaner = prev.metadata-cleaner.override {
           python3 = prev.python3.override {
             packageOverrides = _: pyPrev: {

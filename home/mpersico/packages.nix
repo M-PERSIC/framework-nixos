@@ -5,6 +5,7 @@
     amberol
     anki
     bat
+    betterleaks
     boring
     bottom
     bubblewrap
@@ -17,7 +18,6 @@
     commit
     cowsay
     curl
-    delta
     dialect
     direnv
     distrobox
@@ -43,6 +43,7 @@
     impression
     inkscape
     jaq
+    k9s
     kubectl
     libreoffice
     lm_sensors
@@ -57,6 +58,7 @@
     poppler-utils
     ripgrep
     rnote
+    rumdl
     ruff
     share-preview
     shortwave
