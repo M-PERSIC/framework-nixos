@@ -4,11 +4,6 @@
 }:
 let
   wifiDir = ./wifi;
-
-  # Every *.nmconnection file dropped into ./wifi is a sops-encrypted
-  # NetworkManager profile (sops ini format; edit with `task wifi-edit`).
-  # sops-nix decrypts it at activation and links it into
-  # /etc/NetworkManager/system-connections/ (root:root, mode 0600).
   wifiProfiles = lib.filterAttrs (
     name: type: type == "regular" && lib.hasSuffix ".nmconnection" name
   ) (builtins.readDir wifiDir);
@@ -24,7 +19,7 @@ in
     name: _:
     lib.nameValuePair "wifi-${lib.removeSuffix ".nmconnection" name}" {
       sopsFile = wifiDir + "/${name}";
-      format = "ini";
+      format = "binary";
       path = "/etc/NetworkManager/system-connections/${name}";
       mode = "0600";
     }

@@ -1,5 +1,7 @@
 creation_rules:
-  - path_regex: \.ya?ml$
+  - path_regex: ^secrets/.*\.ya?ml(\.enc)?$
     age: age17q2jfkhg90yemjrkskma3twqcp2tfws4330c5ej9exuvsegzpyxset9pyn
-  - path_regex: hosts/framework/wifi/.*\.nmconnection$
-    age: age17q2jfkhg90yemjrkskma3twqcp2tfws4330c5ej9exuvsegzpyxset9pyn
+  - path_regex: ^secrets/syncthing-config\.xml(\.enc)?$
+    age: age1dpyy6hszlkk643zcm47k6zx72ednryu4fnh75qdcu2kyw2t7ns9qexruvw
+  - path_regex: ^hosts/framework/wifi/.*\.nmconnection$
+    age: age10dh535ega566y67eh6qm0rlxa3uqxrz5zqlavyyty8txye9w248qyczwxj

@@ -1,19 +1,24 @@
-# The age key must exist at /home/<user>/.config/sops/age/keys.txt on the
-# installed system before the first activation (copy it to
-# /mnt/home/mpersico/.config/sops/age/keys.txt before `nixos-install`):
-#   age-keygen -o ~/.config/sops/age/keys.txt   # put the pubkey in .sops.yaml
-#   sops --encrypt --in-place secrets/secrets.yaml
 {
   username,
   ...
 }:
 {
   sops = {
-    defaultSopsFile = ../../secrets/secrets.yaml;
-    defaultSopsFormat = "yaml";
+    defaultSopsFile = ../../secrets/mpersico_password_hash.yaml.enc;
+    defaultSopsFormat = "binary";
     age.keyFile = "/home/${username}/.config/sops/age/keys.txt";
     secrets = {
-      mpersico_password_hash.neededForUsers = true;
+      mpersico_password_hash = {
+        sopsFile = ../../secrets/mpersico_password_hash.yaml.enc;
+        neededForUsers = true;
+      };
+      syncthing_config = {
+        sopsFile = ../../secrets/syncthing-config.xml.enc;
+        path = "/home/${username}/.config/syncthing/config.xml";
+        owner = username;
+        group = "users";
+        mode = "0600";
+      };
     };
   };
 }

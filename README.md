@@ -24,9 +24,9 @@ need to run the commands manually.
 ### Before provisioning
 
 1. Setup SOPS
-   1. Run `age-keygen -o ~/.config/sops/age/keys.txt`
-   2. Add pubkey to `.sops.yaml`
-   3. Copy key to `/mnt/home/mpersico/.config/sops/age/keys.txt` (mode 600)
+   1. Run `age-keygen -pq=false -o ~/.config/sops/age/<purpose>.txt` for `yaml`, `syncthing` and `wifi`
+   2. Add the three pubkeys to `.sops.yaml`
+   3. Concatenate the keys into `/mnt/home/mpersico/.config/sops/age/keys.txt` (mode 600)
 2. Run `task secrets-edit`(set `mpersico_password_hash` = `mkpasswd -m yescrypt`)
 3. Run `task wifi-edit` (set `id`/`ssid`/`psk`)
 4. [Disable Secure Boot](https://community.frame.work/t/guide-disabling-secure-boot-on-framework-desktop-for-cachyos/74399)

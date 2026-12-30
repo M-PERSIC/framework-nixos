@@ -95,41 +95,51 @@ tasks:
       - sudo nixos-install --flake '{{.ROOT_DIR}}#{{.HOST}}' --root /mnt
 
   secrets-edit:
-    desc: Edit secrets/secrets.yaml with sops (encrypts if still plaintext)
+    desc: Edit sops secret blobs
     dir: '{{.ROOT_DIR}}'
     interactive: true
     cmds:
       - |
-        if grep -q '^sops:' secrets/secrets.yaml; then
-          nix run --inputs-from . nixpkgs#sops -- secrets/secrets.yaml
-        else
-          ${EDITOR:-vi} secrets/secrets.yaml
-          nix run --inputs-from . nixpkgs#sops -- --encrypt --in-place secrets/secrets.yaml
-        fi
+        for spec in \
+          "secrets/mpersico_password_hash.yaml.enc:yaml" \
+          "secrets/syncthing-config.xml.enc:syncthing"; do
+          file="${spec%%:*}"
+          key="${spec##*:}"
+          if grep -q '"sops"' "$file"; then
+            SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/${key}.txt" nix run --inputs-from . nixpkgs#sops -- --input-type binary --output-type binary "$file"
+          else
+            ${EDITOR:-vi} "$file"
+            SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/${key}.txt" nix run --inputs-from . nixpkgs#sops -- --encrypt --input-type binary --output-type binary --in-place "$file"
+          fi
+        done
 
   secrets-encrypt:
-    desc: Encrypt the plaintext placeholder secrets/secrets.yaml in place
+    desc: Encrypt plaintext sops secret blobs in place
     dir: '{{.ROOT_DIR}}'
     cmds:
       - |
-        if grep -q '^sops:' secrets/secrets.yaml; then
-          echo "secrets/secrets.yaml is already encrypted"
-        else
-          nix run --inputs-from . nixpkgs#sops -- --encrypt --in-place secrets/secrets.yaml
-        fi
+        for spec in \
+          "secrets/mpersico_password_hash.yaml.enc:yaml" \
+          "secrets/syncthing-config.xml.enc:syncthing"; do
+          file="${spec%%:*}"
+          key="${spec##*:}"
+          if ! grep -q '"sops"' "$file"; then
+            SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/${key}.txt" nix run --inputs-from . nixpkgs#sops -- --encrypt --input-type binary --output-type binary --in-place "$file"
+          fi
+        done
 
   wifi-edit:
-    desc: Edit Wi-Fi profiles in hosts/framework/wifi with sops (encrypts if plaintext)
+    desc: Edit Wi-Fi profiles in hosts/framework/wifi with sops
     dir: '{{.ROOT_DIR}}'
     interactive: true
     cmds:
       - |
         for f in hosts/framework/wifi/*.nmconnection; do
-          if grep -q '^\[sops\]' "$f"; then
-            nix run --inputs-from . nixpkgs#sops -- --input-type ini --output-type ini "$f"
+          if grep -q '"sops"' "$f"; then
+            SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/wifi.txt" nix run --inputs-from . nixpkgs#sops -- --input-type binary --output-type binary "$f"
           else
             ${EDITOR:-vi} "$f"
-            nix run --inputs-from . nixpkgs#sops -- --encrypt --input-type ini --output-type ini --in-place "$f"
+            SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/wifi.txt" nix run --inputs-from . nixpkgs#sops -- --encrypt --input-type binary --output-type binary --in-place "$f"
           fi
         done
 
@@ -139,7 +149,7 @@ tasks:
     cmds:
       - |
         for f in hosts/framework/wifi/*.nmconnection; do
-          if ! grep -q '^\[sops\]' "$f"; then
-            nix run --inputs-from . nixpkgs#sops -- --encrypt --input-type ini --output-type ini --in-place "$f"
+          if ! grep -q '"sops"' "$f"; then
+            SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/wifi.txt" nix run --inputs-from . nixpkgs#sops -- --encrypt --input-type binary --output-type binary --in-place "$f"
           fi
         done

@@ -3,12 +3,12 @@
   "desktopWidgetInstancePositions": {
     "dw_1798576976040_4vvltxcbt": {
       "eDP-1": {
-        "x": 24,
-        "y": 24,
         "anchorX": "end",
         "anchorY": "end",
+        "height": 200,
         "width": 400,
-        "height": 200
+        "x": 24,
+        "y": 24
       }
     }
   },
@@ -38,6 +38,9 @@
   ],
   "showThirdPartyPlugins": true,
   "lastPlayerIdentity": "Mozilla firefox",
+  "greeterSyncPending": true,
+  "greeterSyncBaseline": {
+    "greeterEnableFprint": true
+  },
   "configVersion": 8
 }
-
