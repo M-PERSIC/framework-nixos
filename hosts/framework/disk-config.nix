@@ -23,7 +23,8 @@
 
           root = {
             name = "root";
-            size = "100%";
+            priority = 9001;
+            end = "-96G";
             content = {
               type = "btrfs";
               extraArgs = [ "-f" ];
