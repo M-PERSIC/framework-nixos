@@ -1,4 +1,4 @@
-# framework-nixos
+# Framework-nixos
 
 > [!WARNING]
 > This is an in-progress config that WILL undergo many revisions. Use
@@ -18,7 +18,8 @@ NixOS flake for a Framework Laptop 13 (AMD Ryzen AI 300 series):
 
 ## Install
 
-It is recommended to install [Taskfile](https://taskfile.dev/), else you will need to run the commands manually.
+It is recommended to install [Taskfile](https://taskfile.dev/), else you will
+need to run the commands manually.
 
 ### Before provisioning
 
@@ -62,10 +63,12 @@ task niri-check     # validate niri config
 
 ## License
 
-See [LICENSE.md](./LICENSE.md) for further details.
+See [LICENSE](./LICENSE) for further details.
 
 ## Disclosure
 
 The config is generated with [DeepSeek V4.1 Flash 1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
-(shout-out to [Maple AI](https://maple.ai/)). It may not reflect recommended practices, as I'm still learning the
-basics of Nix. If you spot any security issues or have ideas on how to improve the config, please don't hesitate to reach out!
+(shout-out to [Maple AI](https://maple.ai/)). It may not reflect recommended
+practices, as I'm still learning the basics of Nix. If you spot any security
+issues or have ideas on how to improve the config, please don't hesitate to
+reach out!
