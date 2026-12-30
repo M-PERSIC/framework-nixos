@@ -3,9 +3,6 @@
 input {
     keyboard {
         xkb {
-            // US + Canadian (CSA). xkeyboard-config's default `ca` variant
-            // is French (Canada); the Canadian (CSA) layout is the `multix`
-            // variant, hence the leading comma in `variant`.
             layout "us,ca"
             variant ",multix"
             options "grp:alt_shift_toggle"
@@ -24,7 +21,7 @@ input {
     }
 }
 
-// Framework Laptop 13 internal panel (2256x1504).
+// Framework Laptop 13 internal panel
 output "eDP-1" {
     scale 1.5
 }
@@ -72,13 +69,13 @@ animations {
     // defaults
 }
 
-// Rounded corners for all windows.
+// Rounded corners for all windows
 window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
 }
 
-// Dux Files open/save dialogs open as floating windows.
+// Dux Files open/save dialogs open as floating windows
 window-rule {
     match app-id=r#"^dev\.duxlabs\.files$"# title=r#"^(Open|Save|Select|Upload|Export|Import)"#
     open-floating true
@@ -90,16 +87,13 @@ window-rule {
     open-floating true
 }
 
-// Optional includes written by DMS (e.g. `dms setup colors`). Missing
-// files are skipped. `~/` paths are used because home-manager symlinks
-// config.kdl into /nix/store, where relative includes would not resolve.
 include optional=true "~/.config/niri/dms/colors.kdl"
 include optional=true "~/.config/niri/dms/windowrules.kdl"
 
 binds {
     // DMS
     Mod+A { spawn "dms" "ipc" "control-center" "toggle"; }
-    Mod+Super_L repeat=false { spawn "dms" "ipc" "spotlight" "toggle"; }
+    Mod+Space repeat=false { spawn "dms" "ipc" "spotlight" "toggle"; }
     Mod+Shift+M { maximize-window-to-edges; }
     Mod+N { spawn "dms" "ipc" "notifications" "toggle"; }
     Mod+Comma { spawn "dms" "ipc" "settings" "toggle"; }
@@ -119,7 +113,7 @@ binds {
     XF86AudioMicMute allow-when-locked=true { spawn "dms" "ipc" "audio" "micmute"; }
     XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "brightness" "increment" "5" ""; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "brightness" "decrement" "5" ""; }
-    // No XF86TouchpadToggle bind: niri 26.04 has no toggle-touchpad action.
+    // No XF86TouchpadToggle bind: niri 26.04 has no toggle-touchpad action
 
     XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioStop allow-when-locked=true { spawn-sh "playerctl stop"; }
