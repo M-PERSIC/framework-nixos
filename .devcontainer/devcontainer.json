@@ -1,0 +1,23 @@
+{
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"Catppuccin.catppuccin-vsc",
+				"Catppuccin.catppuccin-vsc-icons",
+				"GitHub.vscode-github-actions",
+				"rvben.rumdl"
+			],
+			"settings": {
+				"workbench.colorTheme": "Catppuccin Mocha",
+				"workbench.iconTheme": "catppuccin-mocha"
+			}
+		}
+	},
+    "features": {
+        "ghcr.io/devcontainers/features/nix:1": {
+            "extraNixConfig": "experimental-features = nix-command flakes",
+            "packages": "ripgrep,fd,jq,prek,go-task,rumdl"
+        }
+    },
+	"image": "mcr.microsoft.com/devcontainers/base:3.0-resolute"
+}
