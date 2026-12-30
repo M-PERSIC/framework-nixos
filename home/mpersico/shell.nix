@@ -4,6 +4,10 @@
     zsh = {
       enable = true;
       enableCompletion = true;
+      initContent = lib.mkAfter ''
+        eval "$(zellij setup --generate-completion zsh)"
+        fastfetch
+      '';
       syntaxHighlighting = {
         enable = true;
         # `main` + `cursor` are the highlighters the catppuccin theme styles.
@@ -36,6 +40,7 @@
         ll = "eza -l --git";
         la = "eza -la --git";
         lt = "eza --tree";
+        cat = "bat --plain";
       };
 
       history = {

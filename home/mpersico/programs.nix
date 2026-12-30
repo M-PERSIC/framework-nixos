@@ -3,15 +3,30 @@
   programs = {
     git = {
       enable = true;
-      settings.init.defaultBranch = "main";
+      settings = {
+        init.defaultBranch = "main";
+        user = {
+          name = "Michael Persico";
+          email = "michael.a.persico@gmail.com";
+          username = "M-PERSIC";
+        };
+        push.autoSetupRemote = true;
+        core.pager = "delta";
+        interactive.diffFilter = "delta --color-only";
+        delta = {
+          navigate = true;
+          side-by-side = true;
+        };
+        merge.conflictStyle = "zdiff3";
+      };
     };
 
     delta = {
       enable = true;
-      enableGitIntegration = true;
+      enableGitIntegration = false;
       options = {
         navigate = true;
-        light = false;
+        side-by-side = true;
       };
     };
 
@@ -23,6 +38,7 @@
       withNodeJs = false;
       withPython3 = false;
       withRuby = false;
+      sideloadInitLua = true;
     };
 
     micro = {
@@ -33,9 +49,9 @@
     ghostty = {
       enable = true;
       enableZshIntegration = true;
-      settings.theme = "dankcolors";
     };
 
+    k9s.enable = true;
     bat.enable = true;
     bottom.enable = true;
     zellij.enable = true;
