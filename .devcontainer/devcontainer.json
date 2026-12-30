@@ -19,5 +19,6 @@
             "packages": "ripgrep,fd,jq,prek,go-task,rumdl"
         }
     },
-	"image": "mcr.microsoft.com/devcontainers/base:3.0-resolute"
+	"image": "mcr.microsoft.com/devcontainers/base:3.0-resolute",
+	"postCreateCommand": "nix --extra-experimental-features 'nix-command flakes' profile install nixpkgs#nixfmt"
 }

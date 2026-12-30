@@ -15,10 +15,13 @@ repos:
     rev: v1.7.12
     hooks:
       - id: actionlint
-  - repo: https://github.com/NixOS/nixfmt
-    rev: v1.5.0
+  - repo: local
     hooks:
       - id: nixfmt
+        name: nixfmt
+        entry: nixfmt
+        language: system
+        files: '\.nix$'
   - repo: https://github.com/astro/deadnix
     rev: v1.3.2
     hooks:
