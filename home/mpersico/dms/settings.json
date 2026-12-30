@@ -784,6 +784,7 @@
   },
   "lockScreenShowPowerActions": true,
   "lockScreenPowerOffMonitorsOnLock": false,
+  "enableFprint": true,
   "lockScreenVideoEnabled": false,
   "blurForegroundLayers": true,
   "niriLayoutRadiusOverride": -1,
