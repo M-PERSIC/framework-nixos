@@ -10,7 +10,7 @@
     cache.enable = true;
     qt5ct.enable = false;
     kvantum.enable = false;
-    ghostty.enable = false;
+    nvim.enable = false;
   };
 
   gtk = {
