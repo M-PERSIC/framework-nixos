@@ -1,7 +1,7 @@
 # Framework-nixos
 
 > [!WARNING]
-> This is an in-progress config that WILL undergo many revisions. Use
+> This is a work in progress config that WILL undergo many revisions. Use
 > at your own risk!
 
 NixOS flake for a Framework Laptop 13 (AMD Ryzen AI 300 series):
