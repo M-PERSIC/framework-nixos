@@ -36,6 +36,7 @@
     foliate
     fzf
     gaphor
+    gcc
     ghostty
     git
     gnome-calculator
@@ -48,6 +49,7 @@
     gnome-maps
     gnome-obfuscate
     gnome-text-editor
+    gnumake
     go
     go-task
     goose-cli
