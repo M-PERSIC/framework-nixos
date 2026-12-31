@@ -121,9 +121,14 @@
 
       devShells.${system}.default = pkgs.mkShellNoCC {
         packages = with pkgs; [
-		  cargo
+          actionlint
+          betterleaks
+          cargo
+          deadnix
           gh
+          nixfmt
           prek
+          rumdl
           rustc
           uv
         ];

@@ -2,19 +2,6 @@ repos:
   - repo: builtin
     hooks:
       - id: check-yaml
-  - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.4.3
-    hooks:
-      - id: rumdl
-        args: [--fix]
-  - repo: https://github.com/betterleaks/betterleaks
-    rev: v2.0.3
-    hooks:
-      - id: betterleaks-system
-  - repo: https://github.com/rhysd/actionlint
-    rev: v1.7.12
-    hooks:
-      - id: actionlint
   - repo: local
     hooks:
       - id: nixfmt
@@ -22,9 +9,27 @@ repos:
         entry: nixfmt
         language: system
         files: '\.nix$'
-  - repo: https://github.com/astro/deadnix
-    rev: v1.3.2
-    hooks:
       - id: deadnix
+        name: deadnix
+        entry: deadnix
+        language: system
         args: [--edit]
+        files: '\.nix$'
         stages: [commit]
+      - id: rumdl
+        name: rumdl check
+        entry: rumdl check --fix
+        language: system
+        types: [markdown]
+        require_serial: true
+      - id: betterleaks
+        name: Detect hardcoded secrets
+        entry: betterleaks git --pre-commit --staged
+        language: system
+        pass_filenames: false
+      - id: actionlint
+        name: Lint GitHub Actions workflow files
+        entry: actionlint
+        language: system
+        types: ["yaml"]
+        files: ^\.github/workflows/
