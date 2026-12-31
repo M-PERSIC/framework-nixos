@@ -24,7 +24,7 @@ local function _2_()
     Config.on_packchanged("nvim-treesitter", {"update"}, ts_update, ":TSUpdate")
   end
   add({"https://github.com/nvim-treesitter/nvim-treesitter", "https://github.com/nvim-treesitter/nvim-treesitter-textobjects"})
-  local languages = {"bash", "c", "cmake", "cpp", "css", "dockerfile", "fennel", "go", "gomod", "gosum", "gowork", "html", "javascript", "jinja", "json", "julia", "lua", "make", "markdown", "mermaid", "powershell", "python", "rust", "ssh_config", "terraform", "toml", "typescript", "typst", "vimdoc", "yaml"}
+  local languages = {"css", "dockerfile", "fennel", "go", "gomod", "gosum", "gowork", "html", "javascript", "json", "lua", "markdown", "mermaid", "python", "rust", "ssh_config", "terraform", "toml", "typescript", "typst", "yaml"}
   local isnt_installed
   local function _4_(lang)
     return (#vim.api.nvim_get_runtime_file(("parser/" .. lang .. ".*"), false) == 0)
@@ -58,72 +58,51 @@ local function _7_()
   end
   do
     local mason_lspconfig = require("mason-lspconfig")
-    mason_lspconfig.setup({ensure_installed = {"bashls", "clangd", "cssls", "dockerls", "fennel_ls", "gh_actions_ls", "gitlab_ci_ls", "golangci_lint_ls", "gopls", "html", "jinja_lsp", "jsonls", "julials", "lua_ls", "markdown_oxide", "powershell_es", "ruff", "rumdl", "rust_analyzer", "terraformls", "tinymist", "ts_ls", "ty", "yamlls"}})
+    mason_lspconfig.setup({ensure_installed = {"cssls", "dockerls", "fennel_ls", "gh_actions_ls", "golangci_lint_ls", "gopls", "html", "jsonls", "lua_ls", "ruff", "rumdl", "rust_analyzer", "terraformls", "tinymist", "ts_ls", "ty", "yamlls"}})
   end
-  vim.lsp.config("lua_ls", {settings = {Lua = {diagnostics = {globals = {"vim"}}, workspace = {library = vim.api.nvim_get_runtime_file("", true), checkThirdParty = false}}}})
-  local function _8_()
-    vim.bo.filetype = "yaml.gitlab"
-    return nil
-  end
-  return Config.new_autocmd({"BufRead", "BufNewFile"}, "*.gitlab-ci*.{yml,yaml}", _8_, "Detect GitLab CI YAML")
+  return vim.lsp.config("lua_ls", {settings = {Lua = {diagnostics = {globals = {"vim"}}, workspace = {library = vim.api.nvim_get_runtime_file("", true), checkThirdParty = false}}}})
 end
 now_if_args(_7_)
-local function _9_()
+local function _8_()
   add({"https://github.com/stevearc/conform.nvim"})
   local conform = require("conform")
   return conform.setup({default_format_opts = {lsp_format = "fallback"}, format_on_save = {timeout_ms = 500, lsp_fallback = true}, formatters_by_ft = {bash = {"shfmt"}, c = {"clang_format"}, cpp = {"clang_format"}, fennel = {"fnlfmt"}, go = {"goimports", "gofmt"}, json = {"jq"}, lua = {"stylua"}, markdown = {"rumdl"}, python = {"ruff_format"}, rust = {"rustfmt"}, sh = {"shfmt"}, toml = {"tombi"}}})
 end
-later(_9_)
-local function _10_()
+later(_8_)
+local function _9_()
   add({"https://github.com/swaits/zellij-nav.nvim"})
   local zellij_nav = require("zellij-nav")
   return zellij_nav.setup()
 end
-later(_10_)
-local function _11_()
-  add({{src = "https://github.com/obsidian-nvim/obsidian.nvim", version = vim.version.range("*")}})
-  do
-    local obsidian = require("obsidian")
-    obsidian.setup({workspaces = {{name = "personal", path = "~/vaults/personal"}}, picker = {name = "mini.pick"}, legacy_commands = false})
-  end
-  vim.opt.conceallevel = 2
-  return nil
-end
-later(_11_)
-local function _12_()
-  add({"https://github.com/wurli/jet.nvim"})
-  local jet = require("jet")
-  return jet.setup()
-end
-later(_12_)
-local function _13_()
+later(_9_)
+local function _10_()
   add({"https://github.com/sphamba/smear-cursor.nvim"})
   local smear_cursor = require("smear_cursor")
   return smear_cursor.setup()
 end
-later(_13_)
-local function _14_()
+later(_10_)
+local function _11_()
   add({"https://github.com/MeanderingProgrammer/render-markdown.nvim"})
   local render_markdown = require("render-markdown")
   return render_markdown.setup()
 end
-later(_14_)
-local function _15_()
+later(_11_)
+local function _12_()
   add({"https://github.com/danymat/neogen"})
   local neogen = require("neogen")
   return neogen.setup()
 end
-later(_15_)
-local function _16_()
+later(_12_)
+local function _13_()
   add({"https://github.com/hakonharnes/img-clip.nvim"})
   local img_clip = require("img-clip")
   return img_clip.setup()
 end
-later(_16_)
-local function _17_()
+later(_13_)
+local function _14_()
   add({"https://github.com/saghen/blink.lib", "https://github.com/saghen/blink.cmp"})
   local blink = require("blink.cmp")
   blink.build():pwait()
   return blink.setup({signature = {enabled = true}, completion = {ghost_text = {enabled = true}}})
 end
-return later(_17_)
+return later(_14_)

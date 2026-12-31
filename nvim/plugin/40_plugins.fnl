@@ -25,10 +25,10 @@
                                 ;; - Execute `:=require('nvim-treesitter').get_available()`
                                 ;; - Visit 'SUPPORTED_LANGUAGES.md' file at
                                 ;;   https://github.com/nvim-treesitter/nvim-treesitter/blob/main
-                                :bash
-                                :c
-                                :cmake
-                                :cpp
+                                ;; :bash
+                                ;; :c
+                                ;; :cmake
+                                ;; :cpp
                                 :css
                                 :dockerfile
                                 :fennel
@@ -38,14 +38,14 @@
                                 :gowork
                                 :html
                                 :javascript
-                                :jinja
+                                ;; :jinja
                                 :json
-                                :julia
+                                ;; :julia
                                 :lua
-                                :make
+                                ;; :make
                                 :markdown
                                 :mermaid
-                                :powershell
+                                ;; :powershell
                                 :python
                                 :rust
                                 :ssh_config
@@ -53,7 +53,7 @@
                                 :toml
                                 :typescript
                                 :typst
-                                :vimdoc
+                                ;; :vimdoc
                                 :yaml]
                      isnt-installed (fn [lang]
                                       (= (length (vim.api.nvim_get_runtime_file (.. "parser/"
@@ -82,22 +82,22 @@
                (let [mason (require :mason)]
                  (mason.setup))
                (let [mason-lspconfig (require :mason-lspconfig)]
-                 (mason-lspconfig.setup {:ensure_installed [:bashls
-                                                            :clangd
+                 (mason-lspconfig.setup {:ensure_installed [;; :bashls
+                                                            ;; :clangd
                                                             :cssls
                                                             :dockerls
                                                             :fennel_ls
                                                             :gh_actions_ls
-                                                            :gitlab_ci_ls
+                                                            ;; :gitlab_ci_ls
                                                             :golangci_lint_ls
                                                             :gopls
                                                             :html
-                                                            :jinja_lsp
+                                                            ;; :jinja_lsp
                                                             :jsonls
-                                                            :julials
+                                                            ;; :julials
                                                             :lua_ls
-                                                            :markdown_oxide
-                                                            :powershell_es
+                                                            ;; :markdown_oxide
+                                                            ;; :powershell_es
                                                             :ruff
                                                             :rumdl
                                                             :rust_analyzer
@@ -113,13 +113,7 @@
                                {:settings {:Lua {:diagnostics {:globals ["vim"]}
                                                  :workspace {:library (vim.api.nvim_get_runtime_file ""
                                                                                                      true)
-                                                             :checkThirdParty false}}}})
-               ;; gitlab_ci_ls only attaches to a special 'yaml.gitlab' filetype,
-               ;; since it's meant to sit alongside yamlls, not replace it
-               (Config.new_autocmd ["BufRead" "BufNewFile"]
-                                   "*.gitlab-ci*.{yml,yaml}"
-                                   (fn [] (set vim.bo.filetype :yaml.gitlab))
-                                   "Detect GitLab CI YAML")))
+                                                             :checkThirdParty false}}}})))
 
 ;; Formatting
 (later (fn []
@@ -147,23 +141,17 @@
            (zellij-nav.setup))))
 
 ;; Write and navigate Obsidian vaults
-(later (fn []
-         (add [{:src "https://github.com/obsidian-nvim/obsidian.nvim"
-                :version (vim.version.range "*")}])
-         (let [obsidian (require :obsidian)]
-           (obsidian.setup {:legacy_commands false
-                            :workspaces [{:name "personal"
-                                          ;; <- replace with your actual vault path(s)
-                                          :path "~/vaults/personal"}]
-                            ;; integrates with the picker you already have
-                            :picker {:name "mini.pick"}}))
-         (set vim.opt.conceallevel 2)))
-
-;; Jupyter client
-(later (fn []
-         (add ["https://github.com/wurli/jet.nvim"])
-         (let [jet (require :jet)]
-           (jet.setup))))
+; (later (fn []
+;         (add [{:src "https://github.com/obsidian-nvim/obsidian.nvim"
+;                :version (vim.version.range "*")}])
+;         (let [obsidian (require :obsidian)]
+;           (obsidian.setup {:legacy_commands false
+;                            :workspaces [{:name "personal"
+;                                          ;; <- replace with your actual vault path(s)
+;                                          :path "~/vaults/personal"}]
+;                            ;; integrates with the picker you already have
+;                            :picker {:name "mini.pick"}}))
+;         (set vim.opt.conceallevel 2)))
 
 ;; Smear effect for the cursor
 (later (fn []

@@ -4,15 +4,18 @@
     age
     amberol
     anki
+    baobab
     bat
     betterleaks
     boring
     bottom
     bubblewrap
+    cargo
     cartero
     chezmoi
     citations
     clairvoyant
+    clang-tools
     collision
     comma
     commit
@@ -22,53 +25,77 @@
     direnv
     distrobox
     embellish
+    epiphany
     eza
     fastfetch
     fd
     ffmpeg
     ffmpegthumbnailer
+    fnlfmt
     foliate
     fzf
     gaphor
     ghostty
     git
+    gnome-calculator
     gnome-characters
+    gnome-clocks
+    gnome-contacts
     gnome-decoder
+    gnome-font-viewer
+    gnome-logs
+    gnome-maps
     gnome-obfuscate
     gnome-text-editor
+    go
     go-task
     goose-cli
+    gotools
     hello
     hieroglyphic
     impression
     inkscape
     jaq
+    jq
     k9s
     kubectl
     libreoffice
     lm_sensors
     lorem
+    loupe
+    luarocks
     mediawriter
+    metadata-cleaner
     micro-full
+    microsoft-edge
+    nodejs
     onefetch
     openssh
+    papers
     pciutils
     picard
     pods
     poppler-utils
+    python3
     recutils
     ripgrep
     rnote
-    rumdl
     ruff
+    rumdl
+    rustc
+    rustfmt
     share-preview
+    shfmt
     shortwave
     sloc
     starship
+    stylua
     syncthing
     tailscale
     tealdeer
     textpieces
+    tombi
+    tree-sitter
     trilium-desktop
     typesetter
     typst
@@ -82,17 +109,5 @@
     zellij
     zip
     zoxide
-    baobab
-    epiphany
-    gnome-calculator
-    gnome-clocks
-    gnome-contacts
-    gnome-font-viewer
-    gnome-logs
-    gnome-maps
-    loupe
-    metadata-cleaner
-    microsoft-edge
-    papers
   ];
 }

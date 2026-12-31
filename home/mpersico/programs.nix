@@ -35,8 +35,8 @@
       defaultEditor = true;
       viAlias = true;
       vimAlias = true;
-      withNodeJs = false;
-      withPython3 = false;
+      withNodeJs = true;
+      withPython3 = true;
       withRuby = false;
       sideloadInitLua = true;
     };
