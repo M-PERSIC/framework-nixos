@@ -120,8 +120,10 @@
 
       devShells.${system}.default = pkgs.mkShellNoCC {
         packages = with pkgs; [
+		  cargo
           gh
           prek
+          rustc
           uv
         ];
       };

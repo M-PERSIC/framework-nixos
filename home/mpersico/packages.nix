@@ -56,6 +56,7 @@
     picard
     pods
     poppler-utils
+    recutils
     ripgrep
     rnote
     rumdl
