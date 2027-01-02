@@ -99,7 +99,6 @@
     textpieces
     tombi
     tree-sitter
-    trilium-desktop
     typesetter
     typst
     unzip

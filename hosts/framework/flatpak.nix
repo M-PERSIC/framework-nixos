@@ -15,6 +15,8 @@
       "org.mozilla.firefox"
       "org.mozilla.thunderbird_esr"
       "org.nickvision.tubeconverter"
+      "org.triliumnotes.Trilium"
+      "page.wisha.platen"
       "re.sonny.Playhouse"
     ];
   };
