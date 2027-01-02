@@ -15,7 +15,6 @@
     chezmoi
     citations
     clairvoyant
-    clang
     clang-tools
     collision
     comma
